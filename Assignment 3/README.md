@@ -4,16 +4,18 @@ This guide outlines the steps required to set up the environment, execute the CU
 
 ## Problem 1
 
-- File: Question1.cu 
-- To compile: \ 
-	`nvcc Question1.cu -o Question1` \
-- To run with 1024 input length and use a Uniform distribution: 
-	`./Question1 1024 0` \
+- File: Question1.cu
+
+- To compile: \
+`nvcc Question1.cu -o Question1` 
+
+- To run with 1024 input length and use a Uniform distribution:  \
+	`./Question1 1024 0` 
 - To run with Normal Distribution: \
-	`./Question1 1024 1` \
+	`./Question1 1024 1` 
 	
-- To run Nvidia Compute and get the report:
-	`ncu --kernel-name histogram_kernel --launch-skip 0 --launch-count 1 --section Occupancy --section LaunchStats ./Question1 1024 0`
+- To run Nvidia Compute and get the report:  \
+	`ncu --kernel-name histogram_kernel --launch-skip 0 --launch-count 1 --section Occupancy --section LaunchStats ./Question1 1024 0`  
 
 ## Problem 2
 - Open `Q2.ipynb` in Google Colab and switch the runtime to a T4 GPU.
