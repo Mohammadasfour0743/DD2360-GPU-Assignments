@@ -18,11 +18,10 @@ This guide outlines the steps required to set up the environment, execute the CU
 	`ncu --kernel-name histogram_kernel --launch-skip 0 --launch-count 1 --section Occupancy --section LaunchStats ./Question1 1024 0`  
 
 ## Problem 2
-- Open `Q2.ipynb` in Google Colab and switch the runtime to a T4 GPU.
-- Run the first two cells to write, compile, and run the CUDA code.
-- If you want to test other matrix sizes, just change the `M`, `N`, and `K` values in the code and run those two cells again.
-- Run the `ncu` cell to profile the kernels with NVIDIA Nsight Compute.
-- Run the last cell to benchmark multiple matrix sizes and plot the runtime comparison chart.
+- Open `Question2.ipynb` in Google Colab and switch the runtime to a T4 GPU.
+- Run the cells to write, compile, and run the CUDA code.
+- If you want to test other array sizes or block sizes, just change the input parameter or the block size variable.
+- Run the `ncu` cells to profile the kernels with NVIDIA Nsight Compute.
 
 
 ## Problem 3
