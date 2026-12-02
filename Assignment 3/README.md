@@ -23,29 +23,24 @@ This guide outlines the steps required to set up the environment, execute the CU
 - If you want to test other matrix sizes, just change the `M`, `N`, and `K` values in the code and run those two cells again.
 - Run the `ncu` cell to profile the kernels with NVIDIA Nsight Compute.
 - Run the last cell to benchmark multiple matrix sizes and plot the runtime comparison chart.
+
+
 ## Problem 3
 
-- Copy the 5 new files into the llama2 repository, and make sure the folder has the "stories15M.bin" data.
-
-- Naive version: \
-files: run_gpu.c , matmul_gpu.cu \
-Running: \
-	`make run_gpu` \
-	`./run_gpu stories15M.bin -t 0`
+- Open `Question3.ipynb` in Google Colab and switch the runtime to a T4 GPU.
+- Run the cells in order to write `graph.h` and `bfs.cu`, compile with `nvcc`, and run the `grid` and `rmat` benchmarks.
+- Run the timing cell to collect 10-run CPU vs. GPU medians.
+- Run the `ncu` cell to profile the kernels for both inputs.
 
 
-- Optimizied version: \
-files: run_gpu_opt.c , matmul_gpu_opt.cu \
-Running: \
-	`make run_gpu_opt` \
-	`./run_gpu_opt stories15M.bin -t 0` \
+
 
 
 ## Bonus
 
-- Open Google Colab with an **NVIDIA T4 GPU** runtime and copy the provided notebook cells into your environment.
-- Clone the project repository and create a `data` directory inside the main `iPIC3D-mini` folder where the simulation will output its `.vtk` result files.
-- Update the `Makefile` and `src/Particles.cu` using the modified code provided in the notebook (setting the architecture flag to `-arch=sm_75` and adding the GPU particle mover implementation).
-- Compile with `make`, run the simulation with `GEM_2D.inp`, and download the generated `.vtk` files from the `data` folder.
-- Modify `src/sputniPIC.cpp` again to call the GPU mover (`mover_PC_gpu`), recompile with `make`, re-run the simulation, and download the new `.vtk` files.
-- Place the downloaded CPU and GPU result files into separate local folders matching the directory names expected in the Python checker script, then run the script to verify the outputs.
+- Open `Bonus.ipynb` in Google Colab and switch the runtime to an **NVIDIA T4 GPU**.
+- Run the first cell to write `tiled_gemm.cu` containing `cpu_gemm()`, `gemm()`, `convertDoubleToHalf()`, `wmma_gemm()`, and the accuracy loss routine.
+- Run the second cell to compile and execute the `1024x2048` by `2048x1024` test case and verify accuracy loss against the CPU reference.
+- Run the third cell to profile `wmma_gemm` with NVIDIA Nsight Compute (`ncu`) across different block sizes.
+- Run the last cell to benchmark matrix sizes from `512x512` up to `8192x8192` and generate the runtime comparison bar chart (`wmma_benchmark.png`).
+
