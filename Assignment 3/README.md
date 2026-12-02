@@ -38,7 +38,7 @@ This guide outlines the steps required to set up the environment, execute the CU
 
 ## Bonus
 
-- Open `Bonus.ipynb` in Google Colab and switch the runtime to an **NVIDIA T4 GPU**.
+- Open `Bonus.ipynb` in Google Colab and switch the runtime to a T4 GPU.
 - Run the first cell to write `tiled_gemm.cu` containing `cpu_gemm()`, `gemm()`, `convertDoubleToHalf()`, `wmma_gemm()`, and the accuracy loss routine.
 - Run the second cell to compile and execute the `1024x2048` by `2048x1024` test case and verify accuracy loss against the CPU reference.
 - Run the third cell to profile `wmma_gemm` with NVIDIA Nsight Compute (`ncu`) across different block sizes.
