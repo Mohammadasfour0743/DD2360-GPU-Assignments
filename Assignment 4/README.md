@@ -24,22 +24,13 @@ This guide outlines the steps required to set up the environment, execute the CU
 - Run the `ncu` cells to profile the kernels with NVIDIA Nsight Compute.
 
 
-## Problem 3
-
-- Open `Question3.ipynb` in Google Colab and switch the runtime to a T4 GPU.
-- Run the cells in order to write `graph.h` and `bfs.cu`, compile with `nvcc`, and run the `grid` and `rmat` benchmarks.
-- Run the timing cell to collect 10-run CPU vs. GPU medians.
-- Run the `ncu` cell to profile the kernels for both inputs.
-
-
-
 
 
 ## Bonus
 
-- Open `Bonus.ipynb` in Google Colab and switch the runtime to a T4 GPU.
-- Run the first cell to write `tiled_gemm.cu` containing `cpu_gemm()`, `gemm()`, `convertDoubleToHalf()`, `wmma_gemm()`, and the accuracy loss routine.
-- Run the second cell to compile and execute the `1024x2048` by `2048x1024` test case and verify accuracy loss against the CPU reference.
-- Run the third cell to profile `wmma_gemm` with NVIDIA Nsight Compute (`ncu`) across different block sizes.
-- Run the last cell to benchmark matrix sizes from `512x512` up to `8192x8192` and generate the runtime comparison bar chart (`wmma_benchmark.png`).
+- File: bonus.ipynb
 
+- Open `bonus.ipynb` in Google Colab and switch the runtime to a T4 GPU.
+- Run the cells to write, compile, and run the CUDA code.
+- Run the `ncu` and `nsys` cells to profile the kernels with NVIDIA Compute and Nsight.
+	
