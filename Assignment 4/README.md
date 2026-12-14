@@ -4,7 +4,7 @@ This guide outlines the steps required to set up the environment, execute the CU
 
 ## Problem 1
 
--File: `Question_1.ipynb`
+- File: `Question_1.ipynb`
  
 - Open `Question_1.ipynb` in Google Colab and switch the runtime to a T4 GPU.
 - Run the first cell (`%%writefile picture_kernel.cu`) to generate the CUDA source file.
