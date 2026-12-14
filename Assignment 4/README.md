@@ -20,7 +20,7 @@ This guide outlines the steps required to set up the environment, execute the CU
 
 ## Problem 2
 
-- File: Question2.cu
+- File: Question2.ipynb
 
 - Open `Question2.ipynb` in Google Colab and switch the runtime to a T4 GPU.
 - Run the cells to write, compile, and run the CUDA code.
