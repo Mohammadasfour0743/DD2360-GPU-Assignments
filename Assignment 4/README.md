@@ -17,13 +17,15 @@ This guide outlines the steps required to set up the environment, execute the CU
 - To run Nvidia Compute and get the report:  \
 	`ncu --kernel-name histogram_kernel --launch-skip 0 --launch-count 1 --section Occupancy --section LaunchStats ./Question1 1024 0`  
 
+
 ## Problem 2
+
+- File: Question2.cu
+
 - Open `Question2.ipynb` in Google Colab and switch the runtime to a T4 GPU.
 - Run the cells to write, compile, and run the CUDA code.
-- If you want to test other array sizes or block sizes, just change the input parameter or the block size variable.
-- Run the `ncu` cells to profile the kernels with NVIDIA Nsight Compute.
-
-
+- If you want to test other array sizes or block sizes, just change the configuration lists inside the code snippets.
+- Run the `nsys` cells and download the obtained file. Open it in Nsight systems to inspect execution timelines.
 
 
 ## Bonus
