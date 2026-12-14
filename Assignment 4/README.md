@@ -4,18 +4,13 @@ This guide outlines the steps required to set up the environment, execute the CU
 
 ## Problem 1
 
-- File: Question1.cu
+-File: `Question_1.ipynb`
+ 
+- Open `Question_1.ipynb` in Google Colab and switch the runtime to a T4 GPU.
+- Run the first cell (`%%writefile picture_kernel.cu`) to generate the CUDA source file.
+- Run the second cell (`!nvcc -O2 picture_kernel.cu -o picture_kernel && ./picture_kernel`) to compile and execute the experiments for `(800, 600)`, `(600, 800)`, and `(600, 899)`.
+- If you want to test different image dimensions or thread block sizes, modify the `runExperiment(X, Y)` calls in `main()` or `dim3 blockDim(64, 16)` in `runExperiment`.
 
-- To compile: \
-`nvcc Question1.cu -o Question1` 
-
-- To run with 1024 input length and use a Uniform distribution:  \
-	`./Question1 1024 0` 
-- To run with Normal Distribution: \
-	`./Question1 1024 1` 
-	
-- To run Nvidia Compute and get the report:  \
-	`ncu --kernel-name histogram_kernel --launch-skip 0 --launch-count 1 --section Occupancy --section LaunchStats ./Question1 1024 0`  
 
 
 ## Problem 2
